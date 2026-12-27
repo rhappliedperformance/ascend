@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>ascend performance coaching</title>
+<meta name="description" content="Persönliches Trainingscoaching für Menschen mit vollem Alltag. Dein Programm in der App, jede Woche angepasst. Die ersten 4 Wochen sind gratis.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="ascend performance coaching">
+<meta property="og:description" content="Persönliches Trainingscoaching für Menschen mit vollem Alltag. Dein Programm in der App, jede Woche angepasst. Die ersten 4 Wochen sind gratis.">
+<meta property="og:url" content="https://rhappliedperformance.github.io/ascend/">
+<meta property="og:image" content="https://rhappliedperformance.github.io/ascend/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0e0e0c;--ink:#f2f1ec;--dim:#b4b6ad;--line:#33352f;--sage:#c7cfc2;--deep:#1a1c18;--amber:#e9ad62}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(31px,4.4vw,48px)}
+h3{font-size:18px;font-weight:600;line-height:1.35}
+ul,ol{list-style:none}img{max-width:100%;height:auto;display:block}
+a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
+section{padding-block:clamp(56px,8vw,104px)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.two{display:grid;gap:32px clamp(32px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:12px;background:var(--sage);color:#0e0e0c;font:600 17px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#dde3d9}.btn.alt{background:none;border:1px solid #666a5f;color:var(--ink)}.btn.alt:hover{background:#2a2c27}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:24px}
+header img{width:128px}header nav{display:flex;gap:28px;font-size:15px}
+header nav a{text-decoration:none;padding-block:10px}header nav a:hover{text-decoration:underline}
+.lead{padding-top:clamp(28px,5vw,60px);display:grid;gap:20px}
+.lead p{font-size:clamp(17px,1.8vw,20px);color:var(--dim);max-width:34em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:18px 20px}
+
+#berg{display:block;width:100%;height:clamp(300px,36vw,460px);margin-top:4px;cursor:pointer}
+.weeks{background:var(--sage);color:#0e0e0c;padding-bottom:36px}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.route{padding-top:clamp(40px,5vw,64px)}.tr{padding-top:20px}.tr b{font-size:20px;letter-spacing:-.015em}.tr .small{color:#454c41;margin-top:8px}#trD{display:flex;gap:clamp(8px,1.4vw,18px);margin-top:10px}#trD span{display:flex;gap:clamp(3px,.5vw,6px)}#trD i{width:clamp(9px,1.5vw,18px);aspect-ratio:1;border-radius:50%;background:#aab4a4}#trD .ok{background:#0e0e0c}#trD .no{background:none;border:2px solid #0e0e0c}
+.route p{margin-top:14px;max-width:38em}.next{background:#0e0e0c;color:var(--ink);margin-top:22px}.next:hover{background:#2a2c27}
+.wk button{min-height:52px;border:0;background:none;color:inherit;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.wk i{font-style:normal;display:grid;place-items:center;padding:0 clamp(5px,1.2vw,16px);height:38px;border-radius:12px;white-space:nowrap;font-size:clamp(12.5px,3.7vw,16px)}
+.wk button:hover i{background:#b2bcac}.wk button[aria-pressed=true] i{background:#0e0e0c;color:var(--ink)}
+.wk button:focus-visible{outline-color:#0e0e0c;outline-offset:-3px}
+.card{padding-top:18px;display:grid;gap:18px clamp(28px,5vw,64px);min-height:284px;align-content:start}
+.card b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.card h3{font-size:15px;color:#454c41}.card .small{color:#454c41}
+
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;line-height:1.4;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:28px;font-weight:400;color:var(--sage)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 22px 0;color:var(--dim)}
+
+.get li{padding-block:18px;border-top:1px solid var(--line)}.get p{color:var(--dim)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.apps img{width:100%;border-radius:12%/5.8%;border:clamp(4px,1vw,6px) solid #2a2c27;outline:1px solid #4a4d45;background:#0b0b0b}figcaption{font-size:14px;color:var(--dim);padding-top:10px}
+
+.sum{background:var(--deep);border-radius:20px;padding:24px}
+.sum header{padding:0 0 12px}.sum header span{flex:none}.sum div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-top:1px solid var(--line)}
+.sum dd{font-weight:600;text-align:right}.sum dt{color:var(--dim)}
+
+.coach{background:var(--deep)}.q{border-left:3px solid var(--sage);padding-left:24px;font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.015em;font-weight:500}
+.bio p+p{margin-top:16px}.coach .two{align-items:center}.coach img{width:100%;border-radius:20px}.qr{display:grid;gap:32px;align-items:center}.coach img.pl{max-width:360px}@media(min-width:800px){.qr{grid-column:1/-1;grid-template-columns:1fr 320px;gap:clamp(32px,6vw,88px);margin-top:24px}}
+.me{text-wrap:balance;display:flex;align-items:center;gap:18px;font-size:14px;line-height:1.45;color:var(--dim);text-decoration:none}.me img{width:104px;flex:none;border-radius:50%;border:2px solid var(--sage)}.me b{color:var(--ink);font-size:16px}
+
+#angebot{background:var(--sage);color:#0e0e0c}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.price strong{display:block;font-size:clamp(36px,4.6vw,56px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.price span{display:block;margin-top:10px}
+.steps li{display:grid;grid-template-columns:104px 1fr;gap:16px;padding-block:16px;border-top:1px solid #98a392}
+.steps li>span{font-weight:600}
+
+legend{font-weight:600;padding:0;margin-bottom:10px}
+fieldset+fieldset{margin-top:26px}.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid #5b5f54;border-radius:12px}
+.opts input:checked+span{background:var(--sage);border-color:var(--sage);color:#0e0e0c;font-weight:600}
+.opts input:focus-visible+span{outline:3px solid var(--amber);outline-offset:3px}
+.name{display:block;margin-top:26px;font-weight:600}
+.name input{display:block;width:100%;max-width:340px;margin-top:10px;min-height:48px;padding:10px 14px;background:var(--deep);border:1px solid #5b5f54;border-radius:12px;color:var(--ink);font:17px Inter,system-ui,sans-serif}
+.msg{background:var(--deep);border-radius:20px;padding:24px;display:grid;gap:14px;align-self:start}
+#text{background:var(--sage);color:#0e0e0c;border-radius:18px 18px 4px 18px;padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:32px 48px}footer .w{display:grid;gap:10px}
+
+.lab{font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);line-height:1.4;margin-bottom:20px}
+#angebot .lab{color:#454c41}.offer{font-size:clamp(31px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.07;text-wrap:balance}
+.big{font-size:30px;letter-spacing:-.02em;margin-bottom:14px}.top0{padding-top:0}
+.asc{color:var(--dim);padding-top:32px}.asc::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:28px}
+.lines li{padding-block:18px;border-top:1px solid var(--line)}.lines li:last-child,.get li:last-child{border-bottom:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding-block:18px;border-top:1px solid var(--line)}.facts div:last-child{border-bottom:1px solid var(--line)}.facts dt{color:var(--dim)}.facts dd{text-align:right}
+.deal{display:grid;gap:16px}.deal>div{border-radius:24px;padding:clamp(24px,3.4vw,40px);background:var(--deep)}.deal>div+div{background:var(--ink);color:#0e0e0c}
+.deal h3{font-size:clamp(25px,3vw,34px);letter-spacing:-.025em;margin-bottom:18px}.deal li{padding-block:16px;border-top:1px solid var(--line);color:var(--dim)}.deal li:last-child{padding-bottom:0}
+.deal b{display:block;font-size:18px;font-weight:600;color:var(--ink)}.deal>div+div li{border-color:#cbcac3;color:#45473f}.deal>div+div b{color:#0e0e0c}
+@media(min-width:800px){.deal{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:0 16px}.deal>div{display:grid;grid-row:span 5;grid-template-rows:subgrid}.deal ul{display:contents}}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}.asc{text-wrap:balance}.stick{position:sticky;top:32px;align-self:start}.card{grid-template-columns:1fr 1.4fr 1.4fr;min-height:112px}.lead{grid-template-columns:1.15fr 1fr;align-items:end;column-gap:72px}}
+@media(max-width:560px){header nav a:not(:last-child){display:none}.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ins{margin:16px 0 30px;max-width:38em;text-wrap:balance}.an{display:grid;gap:16px}
+.an figure{background:#171819;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:18px;align-content:space-between}.an header{padding:0;align-items:baseline}.an header span{flex:none}.an h3{text-wrap:balance}.an figure p{color:var(--dim);margin-top:4px}.an svg{display:block;width:100%;height:210px}
+@media(min-width:900px){.an{grid-template-columns:1fr 1fr}}
+.fuer{padding-top:clamp(36px,5vw,56px)}.fuer .lab{margin-bottom:12px}.fuer .gr{font-size:clamp(20px,2.3vw,26px);line-height:1.4;letter-spacing:-.012em;max-width:33em;text-wrap:balance}
+.sys{display:grid;gap:12px}.sys li{background:var(--deep);border-radius:20px;padding:22px}.sys p{color:var(--dim);margin-top:4px}.sys .res{background:var(--sage);color:#0e0e0c}.sys .res p{color:#454c41}
+@media(min-width:640px){.sys{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.sys{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+
+<div class="w"><header><img src="logo.png" width="656" height="346" alt="ascend performance coaching"><nav aria-label="Seite"><a href="#coaching">Coaching</a><a href="#coach">Coach</a><a href="#angebot">Angebot</a><a href="#anfrage">Anfrage</a></nav></header>
+<div class="lead"><h1>Kein Standardplan, sondern persönliche Begleitung.</h1><div style="display:grid;gap:20px"><p>Training, das in dein Leben passt und nicht umgekehrt. Für Menschen mit vollem Alltag, die stärker, fitter und gesünder werden wollen. Und zwar dauerhaft.</p><div class="act"><a class="btn" href="#anfrage">4 Wochen gratis testen</a><a class="me" href="#coach"><img src="raphael-rund.jpg" width="320" height="320" alt=""><span><b>Raphael, dein Coach</b><span style="display:block;text-wrap:balance">Nach den 4 Wochen entscheidest du.</span></span></a></div></div></div></div>
+
+<p class="w asc">Ascend heisst aufsteigen. Nicht in einem Sprung, sondern Schritt für Schritt: mit einem Plan, der dich trägt, und einem Coach, der den Weg kennt.</p>
+<div class="w fuer two"><div><h2 class="lab">Für wen das passt</h2><p class="gr">Du willst stärker werden, fitter in den Alltag gehen oder Gewicht verlieren und dabei deine Muskeln behalten. Und du willst, dass es diesmal hält.</p></div><div><h2 class="lab">Darauf kannst du zählen</h2><ul class="lines"><li><h3>Jede Woche eine Rückmeldung von mir</h3><p class="dim">Regelmässig auch als persönliche Sprachnachricht.</p></li><li><h3>Ich melde mich, wenn du nachlässt</h3><p class="dim">Verpasst du zwei Trainings, frage ich nach.</p></li></ul></div></div>
+<div class="w route"><h2>So kann dein Weg aussehen</h2><p><b>Marco, 42, viel Arbeit, wenig Zeit.</b> Sein Ziel: 3 Trainings pro Woche, ohne wieder aufzuhören. <span class="dim">Marco ist ein erfundenes Beispiel.</span></p></div>
+<svg id="berg" role="img" aria-label="Berg mit einer Route in fünf Etappen: Start, Woche 2, Woche 4, Woche 6 und Gipfel in Woche 8"></svg>
+<div class="weeks"><div class="wk" id="wk" role="group" aria-label="Etappe wählen"></div>
+<div class="w tr" id="tr"><b id="trT"></b><div id="trD" aria-hidden="true"></div><p class="small">Ein Punkt ist ein Training. Leere Kreise sind ausgefallen.</p></div>
+<div class="w card" aria-live="polite"><div><p class="small" id="cW"></p><b id="cT"></b></div><div><h3>Bei Marco</h3><p id="cC"></p></div><div><h3>Was ich als Coach mache</h3><p id="cA"></p></div></div><div class="w"><button class="btn next" id="next" type="button"></button></div></div>
+
+<section class="coach" id="coach"><div class="w two"><img src="raphael-arme.jpg" width="1000" height="1087" alt="Raphael Hügli im weissen T-Shirt mit verschränkten Armen"><div class="bio"><h2 class="lab">Dein Coach</h2><h3 class="big">Raphael Hügli</h3><p class="dim">Ich bin Sportwissenschaftler (MSc Spitzensport, EHSM Magglingen) mit mehrjähriger Erfahrung im Spitzensport. Ich habe Athletinnen, Athleten und Teams in nationalen Leistungszentren und im Profisport betreut, unter anderem beim FC Bayern München Frauen, den YB Frauen und dem Schweizer U17-Nationalteam. Im Fussball, Eishockey, Tennis und Unihockey.</p><p class="dim">Genauso lange begleite ich Menschen ohne Profiambitionen dabei, ihre Ziele zu erreichen.</p></div>
+<div class="qr"><p class="q">Im Spitzensport lernt man vor allem eines: Fortschritt kommt nicht von maximaler Anstrengung, sondern von richtig dosierter. Genau diese Steuerung bekommst du, angepasst an deinen Alltag.</p><img class="pl" src="platz-scharf.jpg" width="924" height="770" alt="Raphael gibt auf dem Trainingsplatz Anweisungen"></div></div></section>
+
+<section><div class="w two"><div><h2>Kennst du das?</h2><p class="dim" style="margin-top:16px">Tippe an, was auf dich zutrifft.</p></div><div>
+<details open><summary>«Ich fange motiviert an, und nach ein paar Wochen ist wieder Schluss.»</summary><p>Jeden Sonntag meldest du dich kurz. Ich schaue hin und plane deine nächste Woche. So bleibst du nicht allein damit.</p></details>
+<details><summary>«Ich trainiere, aber ich weiss nicht, ob es etwas bringt.»</summary><p>Ich zeige dir, was besser wird und wo es noch mehr braucht. Und ich kann dir jede Übung in deinem Plan begründen.</p></details>
+<details><summary>«Eine volle Woche, und mein ganzer Plan ist dahin.»</summary><p>Du schreibst mir, und ich passe den Plan an deine Woche an.</p></details>
+</div></div></section>
+
+<section id="system" class="top0"><div class="w"><h2>Mehr als ein Trainingsplan</h2><p class="dim ins">Dein Training ist nur ein Teil deiner Woche. Darum schaue ich auf das Ganze und gehe Schritt für Schritt vor.</p><ul class="sys"><li><h3>Training</h3><p>Kraft und Fitness, dosiert auf deine Woche.</p></li><li><h3>Ernährung</h3><p>Richtwerte für Kalorien und Protein, dazu ein einfacher Fokus für deinen Alltag. Kein starrer Diätplan.</p></li><li><h3>Bewegung im Alltag</h3><p>Ein Schrittziel, das du auch an vollen Tagen erreichst.</p></li><li><h3>Schlaf und Erholung</h3><p>Ich frage jede Woche nach und passe dein Training an.</p></li><li><h3>Gewohnheiten</h3><p>Kleine Schritte, die auch bei Stress und auf Reisen halten.</p></li><li class="res"><h3>Deine nächste Woche</h3><p>Aus all dem plane ich sie persönlich, abgestimmt auf dich.</p></li></ul></div></section>
+
+<section id="coaching" class="top0"><div class="w two"><div><h2 class="lab">Was du bekommst</h2><ul class="get"><li><h3>Ein Programm, nur für dich</h3><p>Abgestimmt auf dein Ziel, deine Zeit, dein Equipment und deine Vorgeschichte.</p></li><li><h3>Jede Woche angepasst</h3><p>Ich werte deine Trainingsdaten und deinen Check-in aus und entscheide: steigern, halten oder zurücknehmen.</p></li><li><h3>Ein klarer Wochenfokus</h3><p>Jede Woche eine konkrete Sache, auf die du dich konzentrierst. Nicht zehn.</p></li><li><h3>Technikvideo zu jeder Übung</h3><p>Du weisst immer, wie eine Übung gemeint ist. Unsicher? Schick mir ein kurzes Video.</p></li><li><h3>Rückblick nach jedem Block</h3><p>Alle 8 Wochen schauen wir gemeinsam, wo du stehst und was als Nächstes kommt.</p></li></ul></div>
+<div class="stick"><h2 class="lab">So sieht es in der App aus</h2><p class="dim" style="margin-bottom:20px">Jedes Training mit Sätzen, Gewichten und Technikvideo.</p><div class="apps"><figure><img src="app-plan.jpg" width="523" height="1086" alt="Kalender in der App Relay mit geplanten Trainings"><figcaption>Dein Plan in der App Relay</figcaption></figure><figure><img src="app-einheit.jpg" width="522" height="1086" alt="Eine Trainingseinheit in der App mit Übungen, Sätzen und Gewichten"><figcaption>Eine Einheit mit Video</figcaption></figure></div></div></div></section>
+
+<section class="top0"><div class="w"><h2 style="margin-bottom:30px">Du trainierst. Ich übernehme den Rest.</h2><div class="deal">
+<div><h3>Dein Teil</h3><ul><li><b>Du trainierst</b>Nach deinem Plan, im Fitnesscenter oder zuhause.</li><li><b>Du trägst dein Training ein</b>Gewichte und Wiederholungen, direkt in der App.</li><li><b>Du machst den Check-in</b>Jeden Sonntag, kurz und ehrlich.</li><li><b>Du sagst mir, wenn etwas ist</b>Fragen, Schmerzen oder eine volle Woche.</li></ul></div>
+<div><h3>Mein Teil</h3><ul><li><b>Ich plane dein Programm</b>Passend zu deinem Ziel und deinem Alltag.</li><li><b>Ich schaue mir deine Workouts an</b>Ich werte aus, wo du Fortschritte machst und wo es mehr braucht.</li><li><b>Ich halte dich auf Kurs</b>Jede Woche passe ich an: steigern, halten oder zurücknehmen.</li><li><b>Ich bin im Chat für dich da</b>Ich antworte dir persönlich und plane um.</li></ul></div></div></div></section>
+
+<section class="top0" id="auswertung"><div class="w"><h2>Ich sehe, wie es bei dir läuft</h2><p class="dim ins">Du trägst dein Training ein, ich werte es jede Woche aus. Daraus entscheide ich, wie deine nächste Woche aussieht. Hier am erfundenen Beispiel von Marco, Woche 1 bis 8.</p><div class="an"><figure><div><header><h3>Drangeblieben: 22 von 24 Trainings</h3><span class="small dim">Beispiel</span></header><p>Fällt eines aus, sehe ich das und plane um.</p></div><svg id="g1" role="img" aria-label="Geschaffte Trainings pro Woche, je 3 geplant: 3, 2, 3, 3, 3, 2, 3, 3"></svg></figure><figure><div><header><h3>Volle Woche, weniger Training</h3><span class="small dim">Beispiel</span></header><p>Ich passe die Menge an dein Leben an. Danach geht es wieder aufwärts.</p></div><svg id="g2" role="img" aria-label="Sätze pro Woche: 27, 18, 24, 27, 30, 16, 27, 31. In Woche 6 war Marco auf Geschäftsreise."></svg></figure><figure><div><header><h3>Nicht zu streng, nicht zu leicht</h3><span class="small dim">Beispiel</span></header><p>Zu viel überfordert dich, zu wenig bringt dich nicht weiter. Ich halte dich dazwischen.</p></div><svg id="g3" role="img" aria-label="Wie streng war es, von 1 bis 10, Woche 1 bis 8: 7, 9, 7, 5, 7,5, 6,5, 7, 7,5. Woche 2 war zu streng, Woche 4 zu leicht."></svg></figure><figure><div><header><h3>Mehr, aber nicht zu viel auf einmal</h3><span class="small dim">Beispiel</span></header><p>Ich vergleiche jede Woche mit dem, was du gewohnt bist.</p></div><svg id="g4" role="img" aria-label="Trainingsmenge im Vergleich zu den Wochen davor. Sie bleibt immer unter dem Bereich zu viel, in Woche 2 und 6 liegt sie darunter."></svg></figure><figure><div><header><h3>Zwei Übungen steigen, eine stockt</h3><span class="small dim">Beispiel</span></header><p>Läuft es, steigere ich. Stockt es, ändere ich etwas.</p></div><svg id="g5" role="img" aria-label="Gewichte von Woche 1 bis 8: Rudern 35 auf 42,5 Kilogramm, Kniebeuge mit Hantel 16 auf 24 Kilogramm, Schulterdrücken bleibt bei 12 Kilogramm"></svg></figure><figure><div><header><h3>So weit kam Marco in 8 Wochen</h3><span class="small dim">Beispiel</span></header><p>Im Rückblick schauen wir, wo du gestartet bist und wo du jetzt stehst.</p></div><svg id="g6" role="img" aria-label="Start und Woche 8: Liegestütze 5 und 15, Rudern 35 und 42,5 Kilogramm, Kniebeuge mit Hantel 16 und 24 Kilogramm"></svg></figure></div></div></section>
+
+<section class="top0"><div class="w two"><div><h2 class="lab">Mein Versprechen an dich</h2><ul class="lines"><li>Ich baue dein Programm für dich und nicht aus einer Vorlage.</li><li>Ich dosiere so, dass du Fortschritte machst, ohne auszubrennen.</li><li>Ich kann dir jede Übung in deinem Plan begründen.</li></ul></div>
+<div><h2 class="lab">Du weisst, wo du stehst</h2><div class="sum"><header><h3>Marcos Rückblick nach 8 Wochen</h3><span class="small dim">Beispiel</span></header><dl><div><dt>Trainings gemacht</dt><dd>22 von 24</dd></div><div><dt>Liegestütze am Stück</dt><dd>5 → 15</dd></div><div><dt>Rudern</dt><dd>35 → 42,5 kg</dd></div><div><dt>Schultern</dt><dd style="color:var(--amber)">hier braucht es mehr</dd></div></dl></div><p class="dim" style="margin-top:18px">Ich werte dein Training aus und zeige dir beim Rückblick, was sich getan hat. Daraus entsteht dein nächster Block.</p></div></div></section>
+
+<section id="angebot"><div class="w two"><div><h2 class="lab">So läuft es ab</h2><h3 class="offer">4 Wochen gratis. Danach entscheidest du.</h3><div class="price"><div><strong>Gratis</strong><span>Woche 1 bis 4, mit allem, was zum Coaching gehört</span></div><div><strong>Danach</strong><span>kostenpflichtig, wenn du weitermachst. Den Preis besprechen wir persönlich, bevor du dich entscheidest.</span></div></div><a class="btn" href="#anfrage" style="background:#0e0e0c;color:#f2f1ec;margin-top:32px">Ich bin dabei</a></div>
+<ol class="steps"><li><span>Vorher</span><div><h3>Du meldest dich</h3><p>Wir klären kurz dein Ziel, deine Zeit und ob das Coaching zu dir passt. Danach füllst du den Fragebogen in der App aus: Ziele, Erfahrung, Beschwerden, freie Tage und Equipment.</p></div></li><li><span>Woche 1</span><div><h3>Dein Programm startet</h3><p>Du trainierst nach deinem Plan und trägst deine Gewichte direkt ein.</p></div></li><li><span>Woche 2–3</span><div><h3>Ich passe an</h3><p>Am Sonntag machst du einen kurzen Check-in, ich plane die nächste Woche.</p></div></li><li><span>Woche 4</span><div><h3>Wir schauen zurück</h3><p>Was hat es dir gebracht? Was fehlt noch?</p></div></li><li><span>Danach</span><div><h3>Du entscheidest</h3><p>Du machst in Blöcken von 8 Wochen weiter, oder du hörst auf und zahlst nichts.</p></div></li></ol></div></section>
+
+<section><div class="w two"><div><h2 class="lab">Was du brauchst</h2><ul class="lines"><li>Ein Smartphone für die App.</li><li>Ein Fitnesscenter oder Home-Gym. Ich plane mit dem, was du hast.</li><li>Etwas Zeit: Wenn du dein Essen erfasst, kommen ein paar Minuten pro Tag dazu.</li><li>Die Bereitschaft, dranzubleiben, auch wenn es mal nicht perfekt läuft.</li></ul></div><div><h2 class="lab">Auf einen Blick</h2><dl class="facts"><div><dt>Blocklänge</dt><dd>8 Wochen, danach fliessend weiter</dd></div><div><dt>Betreuung</dt><dd>Wöchentlich, persönlich</dd></div><div><dt>Dein Aufwand</dt><dd>Training + ca. 10 Min. pro Woche</dd></div><div><dt>App</dt><dd>Relay, iPhone und Android</dd></div></dl></div></div></section>
+
+<section id="anfrage" style="padding-top:0"><div class="w"><h2>Interesse? Schreib mir.</h2><p class="dim" style="margin:16px 0 36px;max-width:36em">Drei Antworten, und deine Nachricht an mich steht. Danach klären wir dein Ziel, und ich baue dein Programm.</p>
+<div class="two"><form id="form"><div id="fs"></div><label class="name" for="vorname">Dein Vorname<input id="vorname" name="vorname" autocomplete="given-name" maxlength="40"></label></form>
+<div class="msg"><h3>Deine Nachricht</h3><p id="text"></p><a class="btn" id="wa" href="https://wa.me/41789025256">Mit WhatsApp senden</a><button class="btn alt" id="copy" type="button">Nachricht kopieren</button><p class="small dim" id="hint" role="status">WhatsApp öffnet sich mit deiner Nachricht, abschicken tust du selbst. Oder schreib mir direkt: 078 902 52 56.</p></div></div></div></section>
+
+<footer><div class="w small dim"><p>Raphael Hügli, RH Applied Performance GmbH, WhatsApp 078 902 52 56</p><p>Marco und seine Zahlen sind erfunden und keine Ergebnisse eines Kunden. Dein Fortschritt hängt von dir und deinem Alltag ab.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S=[
+['Start',.04,'Los geht es','Der Anfang','«Ich fange immer wieder an und höre nach 3 Wochen auf.»','Ich plane 3 kurze Einheiten, die in seine Woche passen.'],
+['Woche 2',.27,'5 von 6 geschafft','Es harzt noch','Das dritte Training in Woche 2 lässt er aus. Es war ihm zu lang.','Ich kürze die Einheiten auf 40 Minuten.'],
+['Woche 4',.56,'11 von 12 geschafft','Pilot geschafft','Nur ein Training verpasst. Und statt 5 schafft er 9 Liegestütze.','Wir schauen gemeinsam zurück und setzen das nächste Ziel.'],
+['Woche 6',.46,'16 von 18 geschafft','Hier hätte er früher aufgehört','Geschäftsreise, viel Stress, schlecht geschlafen. Ein Training fällt aus.','2 leichte Trainings fürs Hotelzimmer. So bleibt er dran.'],
+['Woche 8',1,'22 von 24 geschafft','Am Gipfel','Zum ersten Mal 8 Wochen drangeblieben. Und 15 Liegestütze am Stück.','Wir schauen zurück und planen den nächsten Block.']];
+const MADE=[3,2,3,3,3,2,3,3];
+let cur=0;
+$('wk').innerHTML=S.map(d=>`<button type="button"><i>${d[0]}</i></button>`).join('');
+const draw=()=>{
+ const s=$('berg'),w=s.clientWidth,h=s.clientHeight;if(!w)return;
+ s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const d=w/5,Y=v=>h*.88-v*h*.64,P=S.map((e,i)=>[(i+.5)*d,Y(e[1])]);
+ const pt=a=>a.map(p=>p.map(n=>n.toFixed(1)).join()).join(' '),pg=(a,c)=>`<polygon fill="${c}" points="${pt(a)}"/>`;
+ const mid=(a,b,t,o)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+o*h];
+ const G=[[P[0],mid(P[0],P[1],.5,.025),P[1]],[P[1],mid(P[1],P[2],.45,.03),P[2]],[P[2],mid(P[2],P[3],.55,.02),P[3]],[P[3],mid(P[3],P[4],.35,.04),mid(P[3],P[4],.6,.02),P[4]]];
+ const top=P[4],end=[w,top[1]+h*.3],ridge=[[0,h*.93],...G.flatMap((g,i)=>i?g.slice(1):g),end];
+ const range=(f,c)=>pg([[0,h],...f.map(([a,b])=>[a*w,b*h]),[w,h]],c);
+ let o=range([[0,.52],[.1,.36],[.2,.5],[.36,.17],[.5,.44],[.6,.34],[.74,.55],[1,.4]],'#1a1d18')+range([[0,.7],[.15,.56],[.27,.66],[.44,.4],[.56,.58],[.68,.45],[.84,.62],[1,.54]],'#2c312a');
+ o+=pg([[0,h],...ridge,[w,h]],'#c7cfc2');
+ const g3=G[2];o+=pg([P[2],g3[1],P[3],[P[3][0]-d*.12,P[3][1]+h*.13],[P[2][0]+d*.5,P[2][1]+h*.21],[P[2][0]+d*.14,P[2][1]+h*.12]],'#97a391');
+ o+=pg([top,end,[w,h*.86],[top[0]+d*.3,top[1]+h*.42],[top[0]+d*.16,top[1]+h*.36],[top[0]+d*.1,top[1]+h*.18]],'#97a391');
+ const sl=G[3][2],a=mid(top,sl,.62,0);o+=pg([top,a,[a[0]+d*.13,a[1]+h*.015],[a[0]+d*.17,a[1]+h*.06],[top[0]-d*.02,top[1]+h*.09],[top[0]+d*.07,top[1]+h*.15],[top[0]+d*.1,top[1]+h*.18]],'#f2f1ec');
+ const line=(p,x)=>p.length>1?`<polyline fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${pt(p)}" ${x}/>`:'';
+ const done=G.slice(0,cur).flat(),open=G.slice(cur).flat();
+ o+=line(open,'stroke="#0e0e0c" stroke-dasharray="1 9"')+line(done,'stroke="#e9ad62"');
+ o+=`<path d="M${top[0]} ${top[1]}V${top[1]-34}" stroke="#f2f1ec" stroke-width="3"/><path d="M${top[0]} ${top[1]-35}l22 7-22 8z" fill="#e9ad62"/>`;
+ P.forEach((p,i)=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===cur?11:7}" fill="${i<=cur?'#e9ad62':'#f2f1ec'}" stroke="#0e0e0c" stroke-width="3"/>`});
+ const p=P[cur],W=S[cur][2].length*8.6+30,x=cur===4?p[0]-W-20:Math.max(10,Math.min(w-W-10,p[0]-W/2)),y=p[1]-(cur===4?40:62);
+ o+=`<rect x="${x}" y="${y}" width="${W}" height="36" rx="10" fill="#f2f1ec"/><text x="${x+W/2}" y="${y+24}" text-anchor="middle" fill="#0e0e0c" font-size="16" font-weight="600" font-family="Inter,system-ui,sans-serif">${S[cur][2]}</text>`;
+ s.innerHTML=o};
+const pick=i=>{cur=i;[...$('wk').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('cW').textContent=S[i][0];$('cT').textContent=S[i][3];$('cC').textContent=S[i][4];$('cA').textContent=S[i][5];$('next').textContent=i<4?`Weiter zu ${S[i+1][0]}`:'Nochmals von vorne';
+ const n=i*2,m=MADE.slice(0,n).reduce((a,b)=>a+b,0);
+ $('trT').textContent=n?`${m} von ${n*3} Trainings geschafft`:'24 Trainings liegen vor ihm';
+ $('trD').innerHTML=MADE.map((k,w)=>'<span>'+[0,1,2].map(j=>`<i class="${w>=n?'':j<k?'ok':'no'}"></i>`).join('')+'</span>').join('');draw()};
+[...$('wk').children].forEach((b,i)=>b.addEventListener('click',()=>pick(i)));$('next').addEventListener('click',()=>pick((cur+1)%5));
+$('berg').addEventListener('click',e=>{const r=$('berg').getBoundingClientRect();pick(Math.max(0,Math.min(4,Math.floor((e.clientX-r.left)/r.width*5))))});
+const ro=new ResizeObserver(draw);ro.observe($('berg'));pick(0);
+const SETS=[27,18,24,27,30,16,27,31],STRENG=[7,9,7,5,7.5,6.5,7,7.5];
+const REL=SETS.map((v,i)=>{const a=SETS.slice(Math.max(0,i-4),i);return a.length?v/(a.reduce((x,y)=>x+y)/a.length):null});
+const BL='#3b8ff0',GR='#3fbf6a',AM='#e9ad62',IN='#f2f1ec',DI='#b4b6ad',LI='#33352f',CH=210;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" fill="${o.c||DI}" font-size="${o.z||13}" font-weight="${o.w||400}">${t}</text>`;
+const ln=(p,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${p.map(q=>q.join()).join(' ')}"/>`;
+const dot=(p,c,r=5)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}" stroke="#171819" stroke-width="2"/>`;
+const base=(l,r)=>`<path d="M${l} 180H${r}" stroke="#4a4d45"/>`;
+const wks=X=>MADE.map((_,i)=>tx(X(i),200,i+1)).join('');
+const kom=v=>String(v).replace('.',',');
+const G={
+g1:w=>{const d=w/8,X=i=>(i+.5)*d,b=Math.min(d-8,44);return MADE.map((m,i)=>[0,1,2].map(j=>{const y=136-j*44;return j<m?`<rect x="${X(i)-b/2}" y="${y}" width="${b}" height="38" rx="6" fill="${BL}"/>`:`<rect x="${X(i)-b/2+1}" y="${y+1}" width="${b-2}" height="36" rx="5" fill="none" stroke="${AM}" stroke-width="2" stroke-dasharray="4 4"/>`}).join('')).join('')+tx(X(1),38,'ausgefallen',{c:IN})+tx(X(5),38,'ausgefallen',{c:IN})+wks(X)},
+g2:w=>{const d=w/8,X=i=>(i+.5)*d,b=Math.min(d-10,40);return base(0,w)+SETS.map((v,i)=>{const h=v*4,y=180-h;return `<path d="M${X(i)-b/2} 180V${y+4}q0-4 4-4h${b-8}q4 0 4 4V180z" fill="${i===5?AM:BL}"/>`+tx(X(i),y-7,v,{c:IN,w:600})}).join('')+tx(X(5),22,'Geschäftsreise',{c:IN,w:600})+`<path d="M${X(5)} 30V${180-16*4-24}" stroke="${AM}" stroke-width="1.5"/>`+tx(0,22,'Sätze pro Woche',{a:'start'})+wks(X)},
+g3:w=>{const d=w/8,X=i=>(i+.5)*d,Y=v=>180-(v-4)*27,P=STRENG.map((v,i)=>[X(i),Y(v)]),M=i=>i===1||i===3;return `<rect y="${Y(8)}" width="${w}" height="${Y(6)-Y(8)}" rx="6" fill="${GR}" opacity=".16"/>`+tx(w-8,Y(8)-10,'zu streng',{a:'end'})+tx(w-8,Y(6)-7,'passt',{a:'end',c:IN,w:600})+tx(8,Y(6)+20,'zu leicht',{a:'start'})+base(0,w)+ln(P,BL)+P.map((p,i)=>dot(p,M(i)?AM:BL,M(i)?7:5)).join('')+tx(P[1][0]+13,P[1][1]+3,'Ich kürze',{a:'start',c:IN,w:600})+tx(P[3][0]+13,P[3][1]+10,'Ich steigere',{a:'start',c:IN,w:600})+wks(X)},
+g4:w=>{const d=w/8,X=i=>(i+.5)*d,Y=v=>180-(v-.3)*125,P=REL.map((v,i)=>[X(i),v&&+Y(v).toFixed(1)]).slice(1);return `<rect y="${Y(1.3)}" width="${w}" height="${Y(.8)-Y(1.3)}" rx="6" fill="${GR}" opacity=".16"/>`+tx(8,Y(1.3)-10,'zu viel auf einmal',{a:'start'})+tx(8,Y(1.3)+20,'passt',{a:'start',c:IN,w:600})+base(0,w)+ln(P,BL)+P.map((p,i)=>dot(p,i===4?AM:BL,i===4?7:5)).join('')+tx(P[4][0],P[4][1]+24,'bewusst weniger',{c:IN,w:600})+wks(X)},
+g5:w=>{const R=104,d=(w-R)/8,X=i=>(i+.5)*d,Y=v=>180-v*3.7;return base(0,w-R)+[['Rudern',BL,[35,35,37.5,37.5,40,,40,42.5]],['Kniebeuge',BL,[16,16,18,20,20,,22,24]],['Schultern',AM,[12,12,12,12,12,,12,12]]].map(([n,c,v])=>{const P=v.map((k,i)=>[X(i),Y(k)]).filter(p=>p),e=P[P.length-1];return ln(P,c)+dot(P[0],c)+dot(e,c)+tx(X(0),P[0][1]+(c===AM?21:-11),kom(v[0]),{c:IN,w:600})+tx(e[0]+13,e[1]-1,n,{a:'start',c:IN,w:600})+tx(e[0]+13,e[1]+15,kom(v[7])+' kg',{a:'start'})}).join('')+wks(X)},
+g6:w=>{const L=92,R=66,m=w-L-R;return [['Liegestütze',5,15,''],['Rudern',35,42.5,' kg'],['Kniebeuge',16,24,' kg']].map(([n,a,b,u],i)=>{const y=14+i*66;return tx(0,y+27,n,{a:'start',c:IN,w:600})+`<rect x="${L}" y="${y}" width="${m*a/b}" height="18" rx="4" fill="#8b8f84"/><rect x="${L}" y="${y+21}" width="${m}" height="18" rx="4" fill="${BL}"/>`+tx(L+m*a/b+8,y+14,kom(a)+u,{a:'start'})+tx(L+m+8,y+35,kom(b)+u,{a:'start',c:IN,w:600})}).join('')+`<rect x="${L}" y="198" width="10" height="10" rx="2" fill="#8b8f84"/>`+tx(L+16,208,'Start',{a:'start'})+`<rect x="${L+64}" y="198" width="10" height="10" rx="2" fill="${BL}"/>`+tx(L+80,208,'Woche 8',{a:'start'})}};
+const gz=new ResizeObserver(es=>es.forEach(({target:e})=>{const w=e.clientWidth;if(!w)return;e.setAttribute('viewBox',`0 0 ${w} ${CH}`);e.setAttribute('font-family','Inter,system-ui,sans-serif');e.innerHTML=G[e.id](w)}));
+Object.keys(G).forEach(k=>gz.observe($(k)));
+const Q=[['ziel','Was ist dir am wichtigsten?',[['Stärker werden','Ich will stärker werden'],['Fitter werden','Ich will fitter werden'],['Gewicht verlieren','Ich will Gewicht verlieren und meine Muskeln behalten'],['Gesünder leben','Ich will gesünder leben'],['Endlich dranbleiben','Ich will endlich dranbleiben']],0],
+['tage','Wie oft kannst du pro Woche trainieren?',[['2-mal','2-mal pro Woche trainieren'],['3-mal','3-mal pro Woche trainieren'],['4-mal oder mehr','4-mal oder mehr pro Woche trainieren'],['Weiss noch nicht','']],1],
+['ort','Wo trainierst du?',[['Im Fitnesscenter','im Fitnesscenter'],['Zuhause','zuhause'],['Beides','im Fitnesscenter und zuhause']],0]];
+$('fs').innerHTML=Q.map(([n,l,o,d])=>`<fieldset><legend>${l}</legend><div class="opts">${o.map((x,i)=>`<label for="${n}-${i}"><input type="radio" id="${n}-${i}" name="${n}" value="${i}"${i===d?' checked':''}><span>${x[0]}</span></label>`).join('')}</div></fieldset>`).join('');
+const hint=$('hint').textContent;
+const msg=()=>{const [z,t,o]=Q.map(q=>q[2][+$('form').elements[q[0]].value][1]),v=$('vorname').value.trim();
+ $('text').textContent=`Hey Raphael, ich bin dabei! 💪\n${z}. `+(t?`Ich kann ${t}, ${o}.`:`Ich trainiere ${o}. Wie oft pro Woche, weiss ich noch nicht.`)+'\nWie geht es weiter?'+(v?`\n${v}`:'');
+ $('wa').href='https://wa.me/41789025256?text='+encodeURIComponent($('text').textContent);$('copy').textContent='Nachricht kopieren';$('hint').textContent=hint};
+$('form').addEventListener('input',msg);$('form').addEventListener('submit',e=>e.preventDefault());msg();
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('text').textContent);$('copy').textContent='Kopiert';$('hint').textContent='Jetzt in unseren Chat einfügen, oder an 078 902 52 56 schicken.'}catch{getSelection().selectAllChildren($('text'));$('hint').textContent='Kopieren ging hier nicht automatisch. Der Text ist markiert, kopiere ihn von Hand.'}});
+}
+</script>
+
+</body></html>
